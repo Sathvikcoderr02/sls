@@ -52,8 +52,15 @@ const Header = () => {
             <li className="nav-item">
               <Link to="/" className="nav-link">HOME</Link>
             </li>
+            <li className="nav-item dropdown">
+              <span className="nav-link has-dropdown">ABOUT SOLS</span>
+              <ul className="dropdown-menu">
+                <li><Link to="/about" className="dropdown-link">About</Link></li>
+                <li><Link to="/vision" className="dropdown-link">Vision</Link></li>
+              </ul>
+            </li>
             <li className="nav-item">
-              <Link to="/about" className="nav-link has-dropdown">ABOUT SOLS</Link>
+              <Link to="/publications" className="nav-link">PUBLICATIONS</Link>
             </li>
             <li className="nav-item">
               <Link to="/faculty" className="nav-link has-dropdown">FACULTY</Link>
@@ -62,7 +69,7 @@ const Header = () => {
               <a href="/academics" className="nav-link has-dropdown">ACADEMICS</a>
             </li>
             <li className="nav-item">
-              <a href="/contact" className="nav-link">CONTACT</a>
+              <Link to="/contact" className="nav-link">CONTACT</Link>
             </li>
             <li className="nav-item admin-login-item">
               {isAuthenticated ? (

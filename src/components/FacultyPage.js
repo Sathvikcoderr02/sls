@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import Header from './Header';
+import { API_ENDPOINTS } from '../config/api';
 import './FacultyPage.css';
 
 const FacultyPage = () => {
@@ -15,7 +17,7 @@ const FacultyPage = () => {
     try {
       setLoading(true);
       // Fetch from the API endpoint
-      const response = await fetch('http://localhost:5000/api/faculty');
+      const response = await fetch(API_ENDPOINTS.FACULTY.GET_ALL);
       if (response.ok) {
         const facultyData = await response.json();
         console.log('Faculty data:', facultyData);
@@ -86,7 +88,7 @@ const FacultyPage = () => {
         ) : (
           <div className="faculty-grid">
             {faculty.map(member => (
-              <div key={member.id} className="faculty-card">
+              <div key={member._id} className="faculty-card">
                 <div className="faculty-photo">
                   <img 
                     src={`${member.photo || '/assets/default-avatar.jpg'}?v=${Date.now()}`} 
@@ -117,6 +119,21 @@ const FacultyPage = () => {
                       <p>{member.research}</p>
                     </div>
                   )}
+                  <div className="faculty-actions">
+                    <Link to={`/professor/${member._id}/${member.name.toLowerCase().replace(/\s+/g, '-')}`} className="view-profile-btn">
+                      View Profile
+                    </Link>
+                    {member.publications && member.publications.length > 0 && (
+                      <div className="publication-info">
+                        <span className="publication-count">
+                          {member.publications.length} Publication{member.publications.length !== 1 ? 's' : ''}
+                        </span>
+                        <Link to={`/professor/${member._id}/${member.name.toLowerCase().replace(/\s+/g, '-')}#publications`} className="view-publications-btn">
+                          View Publications
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}

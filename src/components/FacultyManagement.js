@@ -13,7 +13,6 @@ const FacultyManagement = () => {
     phone: '',
     bio: '',
     research: '',
-    personalWebpage: '',
     photo: null
   });
 
@@ -79,7 +78,6 @@ const FacultyManagement = () => {
           research: formData.research,
           photo: photoUrl,
           publicId: formData.publicId || null,
-          personalWebpage: formData.personalWebpage || ''
         };
         
         const response = await fetch(`http://localhost:5000/api/faculty/${editingId}`, {
@@ -111,7 +109,6 @@ const FacultyManagement = () => {
           research: formData.research,
           photo: photoUrl,
           publicId: formData.publicId || null,
-          personalWebpage: formData.personalWebpage || ''
         };
         
         const response = await fetch('http://localhost:5000/api/faculty', {
@@ -141,7 +138,6 @@ const FacultyManagement = () => {
         phone: '',
         bio: '',
         research: '',
-        personalWebpage: '',
         photo: null
       });
       setIsAdding(false);
@@ -299,16 +295,6 @@ const FacultyManagement = () => {
                 />
               </div>
 
-              <div className="form-group">
-                <label>Personal Webpage</label>
-                <input
-                  type="url"
-                  name="personalWebpage"
-                  value={formData.personalWebpage}
-                  onChange={handleInputChange}
-                  placeholder="https://example.com"
-                />
-              </div>
 
               <div className="form-actions">
                 <button type="submit" className="save-btn">

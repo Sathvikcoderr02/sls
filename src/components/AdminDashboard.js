@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import FacultyManagement from './FacultyManagement';
 import PageManagement from './PageManagement';
+import PublicationManagement from './PublicationManagement';
 import './AdminDashboard.css';
 
 const AdminDashboard = () => {
@@ -56,6 +57,12 @@ const AdminDashboard = () => {
           Page Management
         </button>
         <button 
+          className={`nav-tab ${activeTab === 'publications' ? 'active' : ''}`}
+          onClick={() => setActiveTab('publications')}
+        >
+          Publications Management
+        </button>
+        <button 
           className={`nav-tab ${activeTab === 'settings' ? 'active' : ''}`}
           onClick={() => setActiveTab('settings')}
         >
@@ -67,6 +74,7 @@ const AdminDashboard = () => {
       <div className="admin-content">
         {activeTab === 'faculty' && <FacultyManagement />}
         {activeTab === 'pages' && <PageManagement />}
+        {activeTab === 'publications' && <PublicationManagement />}
         {activeTab === 'settings' && (
           <div className="settings-panel">
             <h2>Settings</h2>

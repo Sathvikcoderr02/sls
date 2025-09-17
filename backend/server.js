@@ -4,6 +4,7 @@ import cors from "cors";
 import authRoutes from "./routes/auth.route.js";
 import uploadRoutes from "./routes/upload.route.js";
 import facultyRoutes from "./routes/faculty.route.js";
+import heroImageRoutes from "./routes/heroImage.route.js";
 import {connectDB} from "./lib/db.js";
 import cookieParser from "cookie-parser";
 import productRoutes from "./routes/product.route.js";
@@ -27,6 +28,7 @@ app.use("/api/products",productRoutes);
 app.use("/api/cart",cartRoutes);
 app.use("/api/upload",uploadRoutes);
 app.use("/api/faculty",facultyRoutes);
+app.use("/api/hero-image",heroImageRoutes);
 app.listen(PORT,()=>{
     console.log("Server is running on "+PORT);
     connectDB();

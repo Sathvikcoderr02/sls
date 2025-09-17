@@ -36,7 +36,43 @@ const facultySchema = new mongoose.Schema({
   },
   personalWebpage: {
     type: String,
-  }
+  },
+  publications: [{
+    title: {
+      type: String,
+      required: [true, "Publication title is required"],
+    },
+    authors: {
+      type: String,
+      required: [true, "Authors are required"],
+    },
+    journal: {
+      type: String,
+      required: [true, "Journal is required"],
+    },
+    year: {
+      type: Number,
+      required: [true, "Publication year is required"],
+    },
+    abstract: {
+      type: String,
+    },
+    doi: {
+      type: String,
+    },
+    link: {
+      type: String,
+    },
+    volume: {
+      type: String,
+    },
+    issue: {
+      type: String,
+    },
+    pages: {
+      type: String,
+    }
+  }]
 }, {
   timestamps: true,
 });

@@ -147,6 +147,64 @@
   flex-direction: column;
 }
 
+.faculty-actions {
+  margin-top: auto;
+  padding-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.view-profile-btn {
+  background-color: #1e3a8a;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 500;
+  transition: background-color 0.3s;
+  font-size: 14px;
+}
+
+.view-profile-btn:hover {
+  background-color: #1e2a5e;
+  color: white;
+}
+
+.publication-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.publication-count {
+  background-color: #f8f9fa;
+  color: #666;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  text-align: center;
+  border: 1px solid #e9ecef;
+}
+
+.view-publications-btn {
+  background-color: #28a745;
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 500;
+  transition: background-color 0.3s;
+  font-size: 12px;
+}
+
+.view-publications-btn:hover {
+  background-color: #218838;
+  color: white;
+}
+
 .faculty-info h3 {
   color: #1e3a8a;
   font-size: 1.5rem;

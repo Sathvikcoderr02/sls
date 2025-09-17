@@ -4,7 +4,11 @@ import './App.css';
 import Header from './components/Header';
 import LoginPage from './components/LoginPage';
 import AboutPage from './components/AboutPage';
+import Vision from './components/Vision';
+import Publications from './components/Publications';
 import FacultyPage from './components/FacultyPage';
+import ProfessorProfile from './components/ProfessorProfile';
+import ContactPage from './components/ContactPage';
 import AdminDashboard from './components/AdminDashboard';
 import ApiTest from './components/ApiTest';
 import { AuthProvider } from './contexts/AuthContext';
@@ -43,7 +47,12 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/vision" element={<Vision />} />
+            <Route path="/publications" element={<Publications />} />
             <Route path="/faculty" element={<FacultyPage />} />
+            <Route path="/professor/:id" element={<ProfessorProfile />} />
+            <Route path="/professor/:id/:name" element={<ProfessorProfile />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/test" element={<ApiTest />} />
           </Routes>

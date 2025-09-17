@@ -1,0 +1,68 @@
+.vision-page {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.vision-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.vision-content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  margin-bottom: 40px;
+}
+
+.vision-left {
+  flex: 1;
+}
+
+.vision-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.vision-right {
+  flex: 1;
+}
+
+.vision-section h2 {
+  color: #2c3e50;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.vision-section p {
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .vision-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .vision-section h2 {
+    font-size: 2rem;
+  }
+  
+  .vision-section p {
+    font-size: 1rem;
+  }
+  
+  .vision-image {
+    height: 300px;
+  }
+}
+
