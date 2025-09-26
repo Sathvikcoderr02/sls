@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import FacultyManagement from './FacultyManagement';
 import PageManagement from './PageManagement';
 import PublicationManagement from './PublicationManagement';
+import EventManagement from './EventManagement';
 import './AdminDashboard.css';
 
 const AdminDashboard = () => {
@@ -63,6 +64,12 @@ const AdminDashboard = () => {
           Publications Management
         </button>
         <button 
+          className={`nav-tab ${activeTab === 'events' ? 'active' : ''}`}
+          onClick={() => setActiveTab('events')}
+        >
+          Event Management
+        </button>
+        <button 
           className={`nav-tab ${activeTab === 'settings' ? 'active' : ''}`}
           onClick={() => setActiveTab('settings')}
         >
@@ -75,6 +82,7 @@ const AdminDashboard = () => {
         {activeTab === 'faculty' && <FacultyManagement />}
         {activeTab === 'pages' && <PageManagement />}
         {activeTab === 'publications' && <PublicationManagement />}
+        {activeTab === 'events' && <EventManagement />}
         {activeTab === 'settings' && (
           <div className="settings-panel">
             <h2>Settings</h2>

@@ -1,23 +1,70 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { FaBars, FaTimes } from 'react-icons/fa';
 import './Header.css';
 
 const Header = () => {
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 768;
+      setIsMobile(mobile);
+      if (!mobile) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const handleLogout = () => {
     logout();
     navigate('/');
+    if (isMobile) setIsMobileMenuOpen(false);
+  };
+
+  const toggleMobileMenu = () => {
+    const newState = !isMobileMenuOpen;
+    setIsMobileMenuOpen(newState);
+    // Toggle body class to prevent scrolling when menu is open
+    if (newState) {
+      document.body.classList.add('menu-open');
+    } else {
+      document.body.classList.remove('menu-open');
+    }
+  };
+
+  const closeMobileMenu = () => {
+    if (isMobile) {
+      setIsMobileMenuOpen(false);
+      document.body.classList.remove('menu-open');
+    }
   };
 
   return (
     <div className="header">
+      {/* Mobile Menu Button - Only visible on mobile */}
+      {isMobile && (
+        <button 
+          className="mobile-menu-btn" 
+          onClick={toggleMobileMenu}
+          aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
+        >
+          {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
+        </button>
+      )}
+
       {/* Main Header Content */}
       <div className="header-content">
-        {/* Logo */}
-        <div className="header-logo">
+        {/* Logo - Hidden on mobile */}
+        <div className="header-logo mobile-hidden">
           <img 
             src="/assets/logo.png" 
             alt="School of Computational Biology Logo" 
@@ -35,8 +82,8 @@ const Header = () => {
           </p>
         </div>
 
-        {/* University Logo */}
-        <div className="header-portrait">
+        {/* University Logo - Hidden on mobile */}
+        <div className="header-portrait mobile-hidden">
           <img 
             src="/assets/UNIVERSITY_OF_HYDERABAD__logo-removebg-preview.png" 
             alt="University of Hyderabad Logo" 
@@ -46,32 +93,41 @@ const Header = () => {
       </div>
 
       {/* Navigation Bar */}
-      <div className="navigation">
+      <div className={`navigation ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
         <div className="nav-content">
           <ul className="nav-menu">
-            <li className="nav-item">
+            <li className="nav-item" onClick={closeMobileMenu}>
               <Link to="/" className="nav-link">HOME</Link>
             </li>
-            <li className="nav-item dropdown">
-              <span className="nav-link has-dropdown">ABOUT SOLS</span>
+            <li 
+              className="nav-item dropdown" 
+              onClick={(e) => isMobile && e.stopPropagation()}
+            >
+              <span 
+                className="nav-link has-dropdown"
+                onClick={() => isMobile && document.querySelector('.dropdown-menu').classList.toggle('show')}
+              >
+                ABOUT SOLS
+              </span>
               <ul className="dropdown-menu">
-                <li><Link to="/about" className="dropdown-link">About</Link></li>
-                <li><Link to="/vision" className="dropdown-link">Vision</Link></li>
+                <li onClick={closeMobileMenu}><Link to="/about" className="dropdown-link">About</Link></li>
+                <li onClick={closeMobileMenu}><Link to="/vision" className="dropdown-link">Vision</Link></li>
+                <li onClick={closeMobileMenu}><Link to="/events" className="dropdown-link">Events</Link></li>
               </ul>
             </li>
-            <li className="nav-item">
+            <li className="nav-item" onClick={closeMobileMenu}>
               <Link to="/publications" className="nav-link">PUBLICATIONS</Link>
             </li>
-            <li className="nav-item">
-              <Link to="/faculty" className="nav-link has-dropdown">FACULTY</Link>
+            <li className="nav-item" onClick={closeMobileMenu}>
+              <Link to="/faculty" className="nav-link">FACULTY</Link>
             </li>
-            <li className="nav-item">
-              <a href="/academics" className="nav-link has-dropdown">ACADEMICS</a>
+            <li className="nav-item" onClick={closeMobileMenu}>
+              <a href="/academics" className="nav-link">ACADEMICS</a>
             </li>
-            <li className="nav-item">
+            <li className="nav-item" onClick={closeMobileMenu}>
               <Link to="/contact" className="nav-link">CONTACT</Link>
             </li>
-            <li className="nav-item admin-login-item">
+            <li className="nav-item admin-login-item" onClick={closeMobileMenu}>
               {isAuthenticated ? (
                 <div className="user-menu">
                   <span className="welcome-text">Welcome, {user?.name}</span>
@@ -87,8 +143,8 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Announcement Bar */}
-      <div className="announcement-bar">
+      {/* Announcement Bar - Hidden on mobile */}
+      <div className="announcement-bar mobile-hidden">
         <div className="announcement-content">
           <div className="announcement-text">
             School of Life Sciences 25th Anniversary-10-09-2025

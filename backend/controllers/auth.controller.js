@@ -138,3 +138,22 @@ export const logout = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 }
+
+export const verify = async (req, res) => {
+    try {
+        // This endpoint is protected by protectRoute middleware
+        // If we reach here, the token is valid
+        res.status(200).json({ 
+            message: 'Token is valid',
+            user: {
+                _id: req.user._id,
+                name: req.user.name,
+                email: req.user.email,
+                role: req.user.role
+            }
+        });
+    } catch (error) {
+        console.log('Error in verify controller', error.message);
+        res.status(500).json({ message: error.message });
+    }
+}
